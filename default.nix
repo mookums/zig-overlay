@@ -26,10 +26,17 @@
       else [url];
   in
     pkgs.stdenv.mkDerivation (finalAttrs: {
+      __structuredAttrs = true;
       inherit version;
 
       pname = "zig";
-      src = pkgs.fetchurl {inherit urls sha256;};
+      src = pkgs.fetchurl {
+        inherit urls sha256;
+        curlOptsList = [
+          "--connect-timeout" "10"
+          "--max-time" "60"
+        ];
+      };
       dontConfigure = true;
       dontBuild = true;
       dontFixup = true;
